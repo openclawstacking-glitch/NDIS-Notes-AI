@@ -1,0 +1,118 @@
+{
+  "name": "AuditExport",
+  "type": "object",
+  "properties": {
+    "export_name": {
+      "type": "string"
+    },
+    "exported_by_email": {
+      "type": "string"
+    },
+    "exported_by_name": {
+      "type": "string"
+    },
+    "export_type": {
+      "type": "string",
+      "enum": [
+        "full_audit",
+        "participant_pack",
+        "incident_report",
+        "compliance_report",
+        "custom"
+      ]
+    },
+    "participant_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "participant_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "date_range_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_range_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "included_data": {
+      "type": "object",
+      "properties": {
+        "progress_notes": {
+          "type": "boolean",
+          "default": true
+        },
+        "incidents": {
+          "type": "boolean",
+          "default": true
+        },
+        "photos": {
+          "type": "boolean",
+          "default": false
+        },
+        "goals": {
+          "type": "boolean",
+          "default": true
+        },
+        "consent_records": {
+          "type": "boolean",
+          "default": true
+        },
+        "shifts": {
+          "type": "boolean",
+          "default": false
+        },
+        "compliance_checks": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "record_counts": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": "number"
+        },
+        "incidents": {
+          "type": "number"
+        },
+        "photos": {
+          "type": "number"
+        },
+        "goals": {
+          "type": "number"
+        }
+      }
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "file_size_kb": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "generating",
+        "completed",
+        "failed"
+      ],
+      "default": "generating"
+    },
+    "purpose": {
+      "type": "string",
+      "description": "Reason for export - audit requirement"
+    }
+  },
+  "required": [
+    "exported_by_email",
+    "export_type"
+  ]
+}

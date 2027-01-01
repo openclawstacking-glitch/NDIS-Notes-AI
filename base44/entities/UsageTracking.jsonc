@@ -1,0 +1,60 @@
+{
+  "name": "UsageTracking",
+  "type": "object",
+  "properties": {
+    "provider_id": {
+      "type": "string"
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes_created": {
+      "type": "number",
+      "default": 0
+    },
+    "voice_transcriptions": {
+      "type": "number",
+      "default": 0
+    },
+    "photo_scans": {
+      "type": "number",
+      "default": 0
+    },
+    "ai_generations": {
+      "type": "number",
+      "default": 0
+    },
+    "exports_generated": {
+      "type": "number",
+      "default": 0
+    },
+    "active_users": {
+      "type": "number",
+      "default": 0
+    },
+    "active_participants": {
+      "type": "number",
+      "default": 0
+    },
+    "storage_used_mb": {
+      "type": "number",
+      "default": 0
+    },
+    "seats_used": {
+      "type": "number",
+      "default": 0
+    },
+    "seats_limit": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "provider_id",
+    "period_start"
+  ]
+}

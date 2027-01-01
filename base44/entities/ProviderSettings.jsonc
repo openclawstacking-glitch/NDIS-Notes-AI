@@ -1,0 +1,57 @@
+{
+  "name": "ProviderSettings",
+  "type": "object",
+  "properties": {
+    "provider_id": {
+      "type": "string"
+    },
+    "gst_registered": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether provider is registered for GST"
+    },
+    "gst_free_services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of GST-free NDIS support item numbers"
+    },
+    "budget_alert_thresholds": {
+      "type": "object",
+      "properties": {
+        "warning_threshold": {
+          "type": "number",
+          "default": 80,
+          "description": "Warning threshold percentage (default 80%)"
+        },
+        "critical_threshold": {
+          "type": "number",
+          "default": 90,
+          "description": "Critical threshold percentage (default 90%)"
+        },
+        "plan_expiry_days": {
+          "type": "number",
+          "default": 30,
+          "description": "Days before plan expiry to alert"
+        }
+      }
+    },
+    "file_storage": {
+      "type": "object",
+      "properties": {
+        "use_private_storage": {
+          "type": "boolean",
+          "default": true
+        },
+        "signed_url_expiry_hours": {
+          "type": "number",
+          "default": 24
+        }
+      }
+    }
+  },
+  "required": [
+    "provider_id"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "note_created",
+        "note_edited",
+        "note_approved",
+        "note_deleted",
+        "incident_created",
+        "incident_updated",
+        "incident_closed",
+        "participant_created",
+        "participant_updated",
+        "participant_archived",
+        "shift_created",
+        "shift_updated",
+        "shift_completed",
+        "export_generated",
+        "login",
+        "logout",
+        "permission_denied",
+        "offline_sync",
+        "approval_granted"
+      ],
+      "description": "Type of action performed"
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Type of entity affected (ProgressNote, Incident, etc.)"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID of affected entity"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_role": {
+      "type": "string"
+    },
+    "details": {
+      "type": "string",
+      "description": "Additional details about the action"
+    },
+    "previous_values": {
+      "type": "object",
+      "description": "Previous values before change (for edits)"
+    },
+    "new_values": {
+      "type": "object",
+      "description": "New values after change"
+    },
+    "ip_address": {
+      "type": "string"
+    },
+    "device_info": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "offline_created": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this was created offline"
+    },
+    "synced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provider_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "user_email"
+  ]
+}

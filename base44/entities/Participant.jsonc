@@ -1,0 +1,369 @@
+{
+  "name": "Participant",
+  "type": "object",
+  "properties": {
+    "first_name": {
+      "type": "string",
+      "description": "Participant's first name"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Participant's last name"
+    },
+    "preferred_name": {
+      "type": "string",
+      "description": "Preferred name for daily use"
+    },
+    "ndis_number": {
+      "type": "string",
+      "description": "NDIS participant number"
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female",
+        "non_binary",
+        "prefer_not_to_say",
+        "other"
+      ]
+    },
+    "address": {
+      "type": "string"
+    },
+    "suburb": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "NSW",
+        "VIC",
+        "QLD",
+        "WA",
+        "SA",
+        "TAS",
+        "ACT",
+        "NT"
+      ]
+    },
+    "postcode": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "primary_disability": {
+      "type": "string"
+    },
+    "secondary_disabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "communication_needs": {
+      "type": "string",
+      "description": "Special communication requirements"
+    },
+    "mobility_needs": {
+      "type": "string"
+    },
+    "cultural_background": {
+      "type": "string"
+    },
+    "language_spoken": {
+      "type": "string"
+    },
+    "interpreter_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "funding_categories": {
+      "type": "object",
+      "properties": {
+        "core_supports": {
+          "type": "number",
+          "default": 0
+        },
+        "capacity_building": {
+          "type": "number",
+          "default": 0
+        },
+        "capital_supports": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    },
+    "funding_spent": {
+      "type": "object",
+      "properties": {
+        "core_supports": {
+          "type": "number",
+          "default": 0
+        },
+        "capacity_building": {
+          "type": "number",
+          "default": 0
+        },
+        "capital_supports": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    },
+    "plan_start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "plan_end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "plan_manager_name": {
+      "type": "string"
+    },
+    "plan_manager_email": {
+      "type": "string"
+    },
+    "plan_manager_phone": {
+      "type": "string"
+    },
+    "support_coordinator_name": {
+      "type": "string"
+    },
+    "support_coordinator_email": {
+      "type": "string"
+    },
+    "support_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "target_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "achieved",
+              "in_progress",
+              "on_hold",
+              "discontinued"
+            ]
+          },
+          "progress_percentage": {
+            "type": "number"
+          },
+          "review_notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risk_profile": {
+      "type": "object",
+      "properties": {
+        "overall_level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "falls_risk": {
+          "type": "boolean"
+        },
+        "medication_risk": {
+          "type": "boolean"
+        },
+        "behavioural_risk": {
+          "type": "boolean"
+        },
+        "safeguarding_risk": {
+          "type": "boolean"
+        },
+        "health_risk": {
+          "type": "boolean"
+        },
+        "risk_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "support_instructions": {
+      "type": "string",
+      "description": "Specific support instructions for workers"
+    },
+    "likes_preferences": {
+      "type": "string"
+    },
+    "dislikes_triggers": {
+      "type": "string"
+    },
+    "emergency_contact_1_name": {
+      "type": "string"
+    },
+    "emergency_contact_1_relationship": {
+      "type": "string"
+    },
+    "emergency_contact_1_phone": {
+      "type": "string"
+    },
+    "emergency_contact_2_name": {
+      "type": "string"
+    },
+    "emergency_contact_2_relationship": {
+      "type": "string"
+    },
+    "emergency_contact_2_phone": {
+      "type": "string"
+    },
+    "gp_name": {
+      "type": "string"
+    },
+    "gp_phone": {
+      "type": "string"
+    },
+    "gp_address": {
+      "type": "string"
+    },
+    "medical_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allergies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "medications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "dosage": {
+            "type": "string"
+          },
+          "frequency": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "consent_photo": {
+      "type": "boolean",
+      "default": false
+    },
+    "consent_share_info": {
+      "type": "boolean",
+      "default": false
+    },
+    "consent_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "consent_signed_by": {
+      "type": "string"
+    },
+    "assigned_workers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Email addresses of assigned support workers"
+    },
+    "primary_worker": {
+      "type": "string",
+      "description": "Email of primary support worker"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "on_hold",
+        "exited"
+      ],
+      "default": "active"
+    },
+    "status_reason": {
+      "type": "string"
+    },
+    "profile_photo_url": {
+      "type": "string"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string"
+          },
+          "uploaded_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provider_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "first_name",
+    "last_name"
+  ]
+}

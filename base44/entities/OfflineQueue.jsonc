@@ -1,0 +1,56 @@
+{
+  "name": "OfflineQueue",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "action_type": {
+      "type": "string",
+      "enum": [
+        "create_note",
+        "update_note",
+        "create_shift",
+        "update_shift",
+        "check_in",
+        "check_out"
+      ]
+    },
+    "entity_type": {
+      "type": "string"
+    },
+    "entity_data": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "syncing",
+        "synced",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "created_offline_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "synced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "retry_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "user_email",
+    "action_type",
+    "entity_data"
+  ]
+}

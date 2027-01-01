@@ -1,0 +1,132 @@
+{
+  "name": "Timesheet",
+  "type": "object",
+  "properties": {
+    "worker_email": {
+      "type": "string"
+    },
+    "worker_name": {
+      "type": "string"
+    },
+    "pay_period_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "pay_period_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "shift_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "total_ordinary_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "total_overtime_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "total_weekend_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "total_public_holiday_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "total_evening_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "base_rate": {
+      "type": "number",
+      "description": "SCHADS base hourly rate"
+    },
+    "ordinary_pay": {
+      "type": "number",
+      "default": 0
+    },
+    "overtime_pay": {
+      "type": "number",
+      "default": 0
+    },
+    "weekend_penalty": {
+      "type": "number",
+      "default": 0
+    },
+    "public_holiday_penalty": {
+      "type": "number",
+      "default": 0
+    },
+    "evening_penalty": {
+      "type": "number",
+      "default": 0
+    },
+    "total_gross_pay": {
+      "type": "number",
+      "default": 0
+    },
+    "shift_breakdown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shift_id": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "rate_type": {
+            "type": "string"
+          },
+          "rate_multiplier": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "approved",
+        "exported",
+        "paid"
+      ],
+      "default": "draft"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "xero_timesheet_id": {
+      "type": "string"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "worker_email",
+    "pay_period_start",
+    "pay_period_end"
+  ]
+}

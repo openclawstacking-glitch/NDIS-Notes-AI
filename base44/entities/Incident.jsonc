@@ -1,0 +1,241 @@
+{
+  "name": "Incident",
+  "type": "object",
+  "properties": {
+    "incident_number": {
+      "type": "string",
+      "description": "Auto-generated reference number"
+    },
+    "participant_id": {
+      "type": "string"
+    },
+    "participant_name": {
+      "type": "string"
+    },
+    "shift_id": {
+      "type": "string",
+      "description": "Optional link to shift"
+    },
+    "reported_by_email": {
+      "type": "string"
+    },
+    "reported_by_name": {
+      "type": "string"
+    },
+    "incident_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "incident_time": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "injury_participant",
+        "injury_worker",
+        "injury_other",
+        "behaviour_of_concern",
+        "medication_error",
+        "medication_refusal",
+        "safeguarding",
+        "abuse_neglect_allegation",
+        "restrictive_practice",
+        "property_damage",
+        "theft",
+        "missing_person",
+        "vehicle_incident",
+        "near_miss",
+        "fall",
+        "health_emergency",
+        "death",
+        "other"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "description": "low=minor, medium=requires follow-up, high=reportable, critical=immediate action"
+    },
+    "is_reportable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Must be reported to NDIS Commission"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed account of what happened"
+    },
+    "immediate_actions_taken": {
+      "type": "string"
+    },
+    "witnesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "injuries_sustained": {
+      "type": "string"
+    },
+    "medical_attention_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "medical_details": {
+      "type": "string"
+    },
+    "emergency_services_called": {
+      "type": "boolean",
+      "default": false
+    },
+    "emergency_services_details": {
+      "type": "string"
+    },
+    "family_notified": {
+      "type": "boolean",
+      "default": false
+    },
+    "family_notification_details": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string"
+          },
+          "uploaded_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "under_review",
+        "pending_action",
+        "closed",
+        "reported_to_commission"
+      ],
+      "default": "open"
+    },
+    "follow_up_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "assigned_to": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "completed_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review_notes": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "closed_by": {
+      "type": "string"
+    },
+    "closed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "closure_summary": {
+      "type": "string"
+    },
+    "lessons_learned": {
+      "type": "string"
+    },
+    "root_cause": {
+      "type": "string"
+    },
+    "preventive_measures": {
+      "type": "string"
+    },
+    "ndis_commission_reference": {
+      "type": "string"
+    },
+    "provider_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "participant_id",
+    "reported_by_email",
+    "incident_date",
+    "category",
+    "severity",
+    "description"
+  ]
+}

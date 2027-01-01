@@ -1,0 +1,76 @@
+{
+  "name": "BudgetAlert",
+  "type": "object",
+  "properties": {
+    "participant_id": {
+      "type": "string"
+    },
+    "participant_name": {
+      "type": "string"
+    },
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "budget_threshold",
+        "budget_depleted",
+        "overspend",
+        "plan_expiring"
+      ],
+      "description": "Type of budget alert"
+    },
+    "funding_category": {
+      "type": "string",
+      "enum": [
+        "core_supports",
+        "capacity_building",
+        "capital_supports"
+      ]
+    },
+    "threshold_percentage": {
+      "type": "number",
+      "description": "Percentage threshold that triggered alert (e.g., 80, 90, 100)"
+    },
+    "budget_allocated": {
+      "type": "number"
+    },
+    "budget_spent": {
+      "type": "number"
+    },
+    "budget_remaining": {
+      "type": "number"
+    },
+    "alert_message": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ],
+      "default": "warning"
+    },
+    "acknowledged": {
+      "type": "boolean",
+      "default": false
+    },
+    "acknowledged_by": {
+      "type": "string"
+    },
+    "acknowledged_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "action_taken": {
+      "type": "string"
+    },
+    "provider_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "participant_id",
+    "alert_type"
+  ]
+}

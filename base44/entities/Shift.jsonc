@@ -1,0 +1,146 @@
+{
+  "name": "Shift",
+  "type": "object",
+  "properties": {
+    "participant_id": {
+      "type": "string"
+    },
+    "participant_name": {
+      "type": "string"
+    },
+    "worker_id": {
+      "type": "string"
+    },
+    "worker_email": {
+      "type": "string"
+    },
+    "worker_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "scheduled_start": {
+      "type": "string",
+      "description": "HH:MM format"
+    },
+    "scheduled_end": {
+      "type": "string"
+    },
+    "actual_start": {
+      "type": "string"
+    },
+    "actual_end": {
+      "type": "string"
+    },
+    "support_category": {
+      "type": "string"
+    },
+    "funding_category": {
+      "type": "string",
+      "enum": [
+        "core_supports",
+        "capacity_building",
+        "capital_supports"
+      ]
+    },
+    "service_type": {
+      "type": "string",
+      "description": "NDIS line item description"
+    },
+    "location": {
+      "type": "string"
+    },
+    "location_type": {
+      "type": "string",
+      "enum": [
+        "participant_home",
+        "community",
+        "provider_premises",
+        "other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "confirmed",
+        "in_progress",
+        "completed",
+        "cancelled",
+        "missed",
+        "no_show"
+      ],
+      "default": "scheduled"
+    },
+    "cancelled_reason": {
+      "type": "string"
+    },
+    "cancelled_by": {
+      "type": "string"
+    },
+    "cancelled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes_id": {
+      "type": "string",
+      "description": "Link to ProgressNote"
+    },
+    "notes_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "incident_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "billable_hours": {
+      "type": "number"
+    },
+    "hourly_rate": {
+      "type": "number"
+    },
+    "total_cost": {
+      "type": "number"
+    },
+    "travel_time": {
+      "type": "number",
+      "description": "Travel time in minutes"
+    },
+    "travel_km": {
+      "type": "number"
+    },
+    "recurring_shift_id": {
+      "type": "string",
+      "description": "For recurring shifts"
+    },
+    "check_in_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "check_in_location": {
+      "type": "string"
+    },
+    "check_out_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "check_out_location": {
+      "type": "string"
+    },
+    "provider_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "participant_id",
+    "worker_email",
+    "date",
+    "scheduled_start",
+    "scheduled_end"
+  ]
+}

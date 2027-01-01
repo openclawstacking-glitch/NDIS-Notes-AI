@@ -1,0 +1,261 @@
+{
+  "name": "ProgressNote",
+  "type": "object",
+  "properties": {
+    "participant_id": {
+      "type": "string"
+    },
+    "participant_name": {
+      "type": "string"
+    },
+    "shift_id": {
+      "type": "string",
+      "description": "Optional link to shift"
+    },
+    "support_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "support_time_start": {
+      "type": "string"
+    },
+    "support_time_end": {
+      "type": "string"
+    },
+    "support_category": {
+      "type": "string"
+    },
+    "support_item_number": {
+      "type": "string",
+      "description": "NDIS support item code e.g. 01_001_0123_1_1"
+    },
+    "hourly_rate": {
+      "type": "number",
+      "description": "Rate charged per hour in AUD"
+    },
+    "total_cost": {
+      "type": "number",
+      "description": "Total session cost (auto-calculated)"
+    },
+    "funding_category": {
+      "type": "string",
+      "enum": [
+        "core_supports",
+        "capacity_building",
+        "capital_supports"
+      ]
+    },
+    "service_location": {
+      "type": "string"
+    },
+    "input_method": {
+      "type": "string",
+      "enum": [
+        "text",
+        "voice",
+        "photo"
+      ],
+      "description": "How note was captured"
+    },
+    "original_input": {
+      "type": "string",
+      "description": "Original text/transcription/OCR"
+    },
+    "original_file_url": {
+      "type": "string"
+    },
+    "activities_performed": {
+      "type": "string"
+    },
+    "participant_engagement": {
+      "type": "string"
+    },
+    "participant_mood": {
+      "type": "string",
+      "enum": [
+        "very_positive",
+        "positive",
+        "neutral",
+        "negative",
+        "very_negative"
+      ]
+    },
+    "outcomes_goals": {
+      "type": "string"
+    },
+    "linked_goal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observations": {
+      "type": "string"
+    },
+    "health_observations": {
+      "type": "string"
+    },
+    "medication_administered": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "medication": {
+            "type": "string"
+          },
+          "dosage": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "administered_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risks_incidents": {
+      "type": "string"
+    },
+    "incident_id": {
+      "type": "string",
+      "description": "Link to incident if one was created"
+    },
+    "next_steps": {
+      "type": "string"
+    },
+    "communication_with_family": {
+      "type": "string"
+    },
+    "ai_generated_draft": {
+      "type": "string"
+    },
+    "ai_compliance_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "missing_field",
+              "compliance_risk",
+              "wording_suggestion"
+            ]
+          },
+          "field": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "resolved": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "final_note": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "approved",
+        "rejected",
+        "archived"
+      ],
+      "default": "draft"
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approval_confirmation": {
+      "type": "boolean",
+      "default": false
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "rejected_by": {
+      "type": "string"
+    },
+    "edit_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "edited_at": {
+            "type": "string"
+          },
+          "edited_by": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "edit_locked": {
+      "type": "boolean",
+      "default": false,
+      "description": "Locked after approval window"
+    },
+    "worker_email": {
+      "type": "string"
+    },
+    "worker_name": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "consent_obtained": {
+            "type": "boolean"
+          },
+          "linked_goal_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provider_id": {
+      "type": "string"
+    },
+    "xero_invoice_id": {
+      "type": "string",
+      "description": "Xero invoice ID if synced"
+    },
+    "xero_synced_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "participant_id",
+    "support_date"
+  ]
+}

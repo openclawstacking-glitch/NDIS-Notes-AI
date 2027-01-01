@@ -1,0 +1,106 @@
+{
+  "name": "XeroConnection",
+  "type": "object",
+  "properties": {
+    "provider_id": {
+      "type": "string"
+    },
+    "connected": {
+      "type": "boolean",
+      "default": false
+    },
+    "tenant_id": {
+      "type": "string",
+      "description": "Xero organisation ID"
+    },
+    "tenant_name": {
+      "type": "string",
+      "description": "Xero organisation name"
+    },
+    "access_token": {
+      "type": "string",
+      "description": "Encrypted access token"
+    },
+    "refresh_token": {
+      "type": "string",
+      "description": "Encrypted refresh token"
+    },
+    "token_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "type": "string",
+      "description": "OAuth state for verification"
+    },
+    "connected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_sync_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "auto_invoice_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Auto-create invoices on note approval"
+    },
+    "auto_authorise_invoices": {
+      "type": "boolean",
+      "default": false
+    },
+    "defaultAccountCode": {
+      "type": "string",
+      "default": "200"
+    },
+    "client_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "participant_id": {
+            "type": "string"
+          },
+          "participant_name": {
+            "type": "string"
+          },
+          "xero_contact_id": {
+            "type": "string"
+          },
+          "xero_contact_name": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Maps participants to Xero contacts"
+    },
+    "tracking_categories": {
+      "type": "object",
+      "properties": {
+        "core_supports": {
+          "type": "string",
+          "description": "Xero tracking category for Core Supports"
+        },
+        "capacity_building": {
+          "type": "string"
+        },
+        "capital_supports": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "disconnected",
+        "error"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "provider_id"
+  ]
+}

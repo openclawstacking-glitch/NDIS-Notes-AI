@@ -1,0 +1,84 @@
+{
+  "name": "Provider",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Provider organization name"
+    },
+    "abn": {
+      "type": "string",
+      "description": "Australian Business Number"
+    },
+    "registration_number": {
+      "type": "string",
+      "description": "NDIS registration number"
+    },
+    "address": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "admin_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Emails of admin users for this provider"
+    },
+    "subscription_plan": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "provider_small",
+        "provider_medium",
+        "provider_large"
+      ],
+      "default": "individual"
+    },
+    "subscription_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "trial",
+        "expired",
+        "cancelled"
+      ],
+      "default": "trial"
+    },
+    "max_workers": {
+      "type": "number",
+      "default": 1
+    },
+    "scan_credits": {
+      "type": "number",
+      "default": 50
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "auto_delete_images": {
+          "type": "boolean",
+          "default": false
+        },
+        "require_approval": {
+          "type": "boolean",
+          "default": true
+        },
+        "default_support_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

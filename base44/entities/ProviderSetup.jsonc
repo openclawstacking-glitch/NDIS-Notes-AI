@@ -1,0 +1,98 @@
+{
+  "name": "ProviderSetup",
+  "type": "object",
+  "properties": {
+    "provider_id": {
+      "type": "string"
+    },
+    "setup_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "setup_completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "provider_details": {
+          "type": "boolean",
+          "default": false
+        },
+        "first_worker": {
+          "type": "boolean",
+          "default": false
+        },
+        "first_participant": {
+          "type": "boolean",
+          "default": false
+        },
+        "first_shift": {
+          "type": "boolean",
+          "default": false
+        },
+        "first_note": {
+          "type": "boolean",
+          "default": false
+        },
+        "compliance_review": {
+          "type": "boolean",
+          "default": false
+        },
+        "billing_setup": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "sample_data_enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "import_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "workers",
+              "participants",
+              "goals"
+            ]
+          },
+          "filename": {
+            "type": "string"
+          },
+          "records_imported": {
+            "type": "number"
+          },
+          "errors": {
+            "type": "number"
+          },
+          "imported_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "imported_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed",
+        "skipped"
+      ],
+      "default": "in_progress"
+    }
+  },
+  "required": [
+    "provider_id"
+  ]
+}

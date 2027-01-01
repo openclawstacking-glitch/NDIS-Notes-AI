@@ -1,0 +1,123 @@
+{
+  "name": "NDISClaim",
+  "type": "object",
+  "properties": {
+    "claim_reference": {
+      "type": "string",
+      "description": "Unique claim reference number"
+    },
+    "participant_id": {
+      "type": "string"
+    },
+    "participant_name": {
+      "type": "string"
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "bulk",
+        "manual"
+      ],
+      "default": "standard"
+    },
+    "claim_period_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "claim_period_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "support_item_number": {
+            "type": "string"
+          },
+          "support_item_name": {
+            "type": "string"
+          },
+          "date_of_support": {
+            "type": "string",
+            "format": "date"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "total_price": {
+            "type": "number"
+          },
+          "funding_category": {
+            "type": "string"
+          },
+          "note_id": {
+            "type": "string"
+          },
+          "shift_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "total_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "gst_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "total_including_gst": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "ready",
+        "submitted",
+        "approved",
+        "rejected",
+        "paid"
+      ],
+      "default": "draft"
+    },
+    "submission_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "bulk_upload_file_url": {
+      "type": "string",
+      "description": "CSV file for NDIS bulk upload"
+    },
+    "generated_by": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "provider_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "participant_id",
+    "claim_period_start",
+    "claim_period_end"
+  ]
+}

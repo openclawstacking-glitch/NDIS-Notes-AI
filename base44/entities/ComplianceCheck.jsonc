@@ -1,0 +1,145 @@
+{
+  "name": "ComplianceCheck",
+  "type": "object",
+  "properties": {
+    "note_id": {
+      "type": "string",
+      "description": "Links to ProgressNote"
+    },
+    "participant_id": {
+      "type": "string"
+    },
+    "worker_email": {
+      "type": "string"
+    },
+    "compliance_score": {
+      "type": "number",
+      "description": "0-100 score"
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "important",
+              "recommended"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "language_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue_type": {
+            "type": "string",
+            "enum": [
+              "non_person_centered",
+              "judgmental",
+              "vague",
+              "clinical_jargon",
+              "dignity_risk"
+            ]
+          },
+          "original_text": {
+            "type": "string"
+          },
+          "suggestion": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "practice_standards_alignment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "standard_code": {
+            "type": "string"
+          },
+          "standard_name": {
+            "type": "string"
+          },
+          "alignment_status": {
+            "type": "string",
+            "enum": [
+              "aligned",
+              "partial",
+              "gap"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risk_indicators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "injury",
+              "medication",
+              "behaviour",
+              "safeguarding",
+              "restrictive_practice"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "requires_incident": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "compliant",
+        "needs_review",
+        "non_compliant"
+      ],
+      "default": "needs_review"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "note_id"
+  ]
+}

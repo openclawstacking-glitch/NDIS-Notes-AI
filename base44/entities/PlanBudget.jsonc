@@ -1,0 +1,99 @@
+{
+  "name": "PlanBudget",
+  "type": "object",
+  "properties": {
+    "participant_id": {
+      "type": "string",
+      "description": "Links to Participant"
+    },
+    "participant_name": {
+      "type": "string"
+    },
+    "plan_start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "plan_end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "core_supports_budget": {
+      "type": "number",
+      "default": 0
+    },
+    "core_supports_spent": {
+      "type": "number",
+      "default": 0
+    },
+    "capacity_building_budget": {
+      "type": "number",
+      "default": 0
+    },
+    "capacity_building_spent": {
+      "type": "number",
+      "default": 0
+    },
+    "capital_supports_budget": {
+      "type": "number",
+      "default": 0
+    },
+    "capital_supports_spent": {
+      "type": "number",
+      "default": 0
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "service_type": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "rate": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "shift_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "submitted",
+              "approved",
+              "rejected"
+            ]
+          },
+          "claim_reference": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "expired",
+        "pending_review"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "participant_id"
+  ]
+}

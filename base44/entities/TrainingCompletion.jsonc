@@ -1,0 +1,71 @@
+{
+  "name": "TrainingCompletion",
+  "type": "object",
+  "properties": {
+    "training_id": {
+      "type": "string"
+    },
+    "training_title": {
+      "type": "string"
+    },
+    "worker_email": {
+      "type": "string"
+    },
+    "worker_name": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "score": {
+      "type": "number"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "certificate_url": {
+      "type": "string"
+    },
+    "certificate_uploaded": {
+      "type": "boolean",
+      "default": false,
+      "description": "True if worker uploaded external certificate"
+    },
+    "issuing_organization": {
+      "type": "string",
+      "description": "For external certificates"
+    },
+    "credential_number": {
+      "type": "string"
+    },
+    "skills_acquired": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed",
+        "expired",
+        "failed"
+      ],
+      "default": "in_progress"
+    }
+  },
+  "required": [
+    "training_id",
+    "worker_email"
+  ]
+}

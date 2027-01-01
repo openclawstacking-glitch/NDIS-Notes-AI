@@ -1,0 +1,90 @@
+{
+  "name": "Training",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "ndis_core",
+        "compliance",
+        "skills",
+        "safety",
+        "onboarding",
+        "professional_development"
+      ]
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "video",
+        "document",
+        "quiz",
+        "interactive",
+        "external"
+      ]
+    },
+    "content_url": {
+      "type": "string"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "is_mandatory": {
+      "type": "boolean",
+      "default": false
+    },
+    "ndis_worker_orientation": {
+      "type": "boolean",
+      "default": false,
+      "description": "Part of mandatory NDIS Worker Orientation"
+    },
+    "core_module_number": {
+      "type": "string",
+      "description": "NDIS Core Module reference (e.g., Module 1, Module 2)"
+    },
+    "renewal_period_months": {
+      "type": "number",
+      "description": "If set, training must be renewed after this period"
+    },
+    "passing_score": {
+      "type": "number",
+      "default": 80
+    },
+    "assigned_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skills_gained": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Skills/competencies gained from this training"
+    },
+    "related_disability_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "user_role": {
+      "type": "string",
+      "enum": [
+        "support_worker",
+        "team_leader",
+        "coordinator",
+        "provider_admin"
+      ],
+      "default": "support_worker"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "qualifications": {
+      "type": "string"
+    },
+    "worker_id": {
+      "type": "string",
+      "description": "Link to Worker entity"
+    },
+    "provider_id": {
+      "type": "string"
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "default_input_method": {
+          "type": "string",
+          "enum": [
+            "text",
+            "voice",
+            "photo"
+          ]
+        },
+        "notifications_enabled": {
+          "type": "boolean"
+        },
+        "dark_mode": {
+          "type": "boolean"
+        }
+      }
+    },
+    "last_login": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "phone",
+    "qualifications",
+    "worker_id",
+    "provider_id",
+    "preferences",
+    "last_login"
+  ]
+}
